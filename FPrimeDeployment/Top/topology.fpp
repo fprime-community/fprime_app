@@ -29,6 +29,7 @@ module FPrimeApp {
     instance rateGroup1
     instance echoResponder
     instance echoCommander
+    instance fatalTrigger
     instance osalProbe
     instance fileManager
     instance tblPrmDb
