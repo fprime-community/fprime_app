@@ -55,6 +55,8 @@ module FPrimeApp {
 
   instance echoCommander: FPrimeApp.EchoCommander base id 0x10021000
 
+  instance fatalTrigger: FPrimeApp.FatalTrigger base id 0x10022000
+
   instance osalProbe: FPrimeApp.OsalProbe base id 0x10023000
 
 }
