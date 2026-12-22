@@ -2,8 +2,8 @@
 
 A passive component that raises a FATAL event or fails an assertion on command. It is test support for the
 reference deployment: it exists so that an operator or an integration test can exercise the FATAL handling
-(`FPrimeCfs::CfsFatalHandler` in the `CfsCore` subtopology) and the assertion handling (`FPrimeCfs::CfsSysLog`
-and `Svc::AssertFatalAdapter`) of the deployment: the hosting cFS application stops, cFS and the other
+(`FPrimeCfs::CfsFatalHandler` in the `CfsCore` subtopology) and the assertion handling
+(`Svc::AssertFatalAdapter`) of the deployment: the hosting cFS application stops, cFS and the other
 applications keep running.
 
 ## Commands
@@ -27,10 +27,10 @@ on that same task. With `FPrimeCfs::CfsFatalHandler` the handler does not return
 response is never sent and the command stays open on the ground.
 
 `TRIGGER_ASSERT` fails one `FW_ASSERT` on that same task, with the commanded value as the assertion argument,
-so that a test can recognise its own assertion in the assertion text. In the reference deployment the
-assertion hook of `FPrimeCfs::CfsSysLog` writes the text to the cFE ES system log, `Svc::AssertFatalAdapter`
-raises its `AF_ASSERT_1` FATAL event, and the FATAL handler then acts as for `TRIGGER_FATAL`. The handler
-returns only when the assertion hook returns or assertions are compiled out (`FW_ASSERT_LEVEL` of
+so that a test can recognise its own assertion in the assertion text. In the reference deployment
+`Svc::AssertFatalAdapter` logs the text to the cFS console and raises its `AF_ASSERT_1` FATAL event, and the
+FATAL handler then acts as for `TRIGGER_FATAL`: the cFE ES system log holds the ID of that event, not the
+assertion text. The command handler continues only when the assertion hook returns or assertions are compiled out (`FW_ASSERT_LEVEL` of
 `FW_NO_ASSERT`); the command then responds `EXECUTION_ERROR`, as it did not do what was commanded.
 
 After either command, cFE ES deletes the F Prime application and its application record. The cFE ES
