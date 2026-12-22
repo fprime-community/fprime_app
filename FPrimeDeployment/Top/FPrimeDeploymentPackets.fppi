@@ -37,6 +37,9 @@ telemetry packets FPrimeDeploymentPackets {
 
   FPrimeApp.rateGroup1.RgMaxTime
 
+  FPrimeApp.fileManager.CommandsExecuted
+  FPrimeApp.fileManager.Errors
+
   CfsCore.version.FrameworkVersion
   CfsCore.version.ProjectVersion
   CfsCore.version.LibraryVersion01

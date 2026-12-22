@@ -29,6 +29,8 @@ module FPrimeApp {
     instance rateGroup1
     instance echoResponder
     instance echoCommander
+    instance osalProbe
+    instance fileManager
 
   # ----------------------------------------------------------------------
   # Pattern graph specifiers
@@ -68,6 +70,7 @@ module FPrimeApp {
       rateGroup1.RateGroupMemberOut[3] -> CfsCore.Subtopology.eventsRun
       rateGroup1.RateGroupMemberOut[4] -> ComCfs.Subtopology.bufferManagerSchedIn
       rateGroup1.RateGroupMemberOut[5] -> echoCommander.run
+      rateGroup1.RateGroupMemberOut[6] -> fileManager.schedIn
     }
 
     connections Commanding {
