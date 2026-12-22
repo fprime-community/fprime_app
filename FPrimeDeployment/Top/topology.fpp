@@ -31,6 +31,7 @@ module FPrimeApp {
     instance echoCommander
     instance osalProbe
     instance fileManager
+    instance tblPrmDb
 
   # ----------------------------------------------------------------------
   # Pattern graph specifiers
@@ -42,6 +43,7 @@ module FPrimeApp {
     text event connections instance CfsCore.evsMirror
     health connections instance CfsCore.$health
     time connections instance CfsCore.cfsTime
+    param connections instance tblPrmDb
 
   # ----------------------------------------------------------------------
   # Telemetry packets (only used when TlmPacketizer is used)
@@ -71,6 +73,8 @@ module FPrimeApp {
       rateGroup1.RateGroupMemberOut[4] -> ComCfs.Subtopology.bufferManagerSchedIn
       rateGroup1.RateGroupMemberOut[5] -> echoCommander.run
       rateGroup1.RateGroupMemberOut[6] -> fileManager.schedIn
+      # Table Services validation and activation requests for the parameter table
+      rateGroup1.RateGroupMemberOut[7] -> tblPrmDb.run
     }
 
     connections Commanding {
