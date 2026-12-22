@@ -20,6 +20,11 @@ respectively), the topology is not started, and the application exits via
 `CFE_ES_ExitApp(CFE_ES_RunStatus_APP_ERROR)`. On success an informational event (event ID 1)
 reports the application version.
 
+`FPrimeApp.fileManager` (`Svc.FileManager`) manages files on the OSAL file system by ground command. It is
+configured with the root `/`, so every mounted OSAL volume (`/cf`, `/ram`) is reachable. `FPrimeApp.osalProbe`
+is test support that runs single file, directory and file system calls; see
+`Components/OsalProbe/docs/sdd.md`. `osalProbe` does not belong in a flight topology.
+
 This application is not built standalone: it is compiled as part of a cFS mission build. See
 [fprime_cfs_reference](https://github.com/fprime-community/fprime_cfs_reference) for a complete
 system that builds and runs this application.
