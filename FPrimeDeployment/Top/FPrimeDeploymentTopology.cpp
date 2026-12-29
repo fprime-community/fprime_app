@@ -72,5 +72,7 @@ void teardownTopology(const TopologyState& state) {
     freeThreads(state);
 
     tearDownComponents(state);
+    // Frees the queues of the queued and active components
+    deinitComponents(state);
 }
 };  // namespace FPrimeApp
