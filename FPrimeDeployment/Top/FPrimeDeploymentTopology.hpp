@@ -48,10 +48,14 @@ void setupTopology(const TopologyState& state);
  *   2. Call the autocoded `freeThreads()` function to join to the tasks started by `startTasks()`
  *   3. Stop the tasks not owned by active components
  *   4. Join to the tasks not owned by active components
- *   5. Deallocate other resources
+ *   5. Deallocate other resources: the autocoded `tearDownComponents()`, then `deinitComponents()` which frees the
+ *      queues of the queued and active components
  *
  * Step 1, 2, 3, and 4 must occur in-order as the tasks must be stopped before being joined. These tasks must be stopped
  * and joined before any active resources may be deallocated.
+ *
+ * The function may be called again on a topology already torn down, as the cFS task delete handler does: the
+ * deallocations of step 5 are then no-ops.
  *
  * For an explanation of the required type FPrimeApp::TopologyState see: FPrimeAppTopologyDefs.hpp.
  *
